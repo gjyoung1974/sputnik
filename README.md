@@ -13,12 +13,7 @@ Each transmitter used three 2P19B rod pentodes, the same subminiature tubes this
 
 ![Top side of the board](docs/board-top.png)
 
-Nothing has been built or measured.
-Treat every component value as a calculated starting point, especially the coils, chokes and filament padding.
-
-## Status
-
-| Check | Result |
+## Board DRC validation
 |---|---|
 | Schematic ERC | 0 errors, 0 warnings |
 | Board DRC | 0 unconnected pads, 1 warning: footprint A1 differs from the library copy (local override) |
@@ -217,6 +212,9 @@ Regenerating from those scripts overwrites edits made in the KiCad GUI.
 ## Related projects
 
 These live alongside this folder in the parent Sputnik project.
+
+---
+
 
 - **Power supply (`psu/`):** makes +130 V, +90 V, +10 V, the filament rail and +5 V from 12–14 V DC, and includes the keyed +90 V stage this board lacks. Its J2 mates with J1 here pin for pin, its J3 takes the key signal from J4, and its J4 supplies J2.
 - **6 m variant (`ham-6m/`):** the same copper with values for 50.070 MHz.
