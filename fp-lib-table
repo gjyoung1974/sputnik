@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "sputnik")(type "KiCad")(uri "${KIPRJMOD}/../sputnik.pretty")(options "")(descr "Sputnik transmitter footprints"))
+)

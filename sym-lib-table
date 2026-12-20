@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "sputnik")(type "KiCad")(uri "${KIPRJMOD}/../sputnik.kicad_sym")(options "")(descr "Sputnik transmitter symbols"))
+)
