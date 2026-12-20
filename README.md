@@ -3,6 +3,14 @@
 A KiCad 9 project for a three-tube transmitter modelled on the Sputnik-1 beacon, moved from the original 20.005 MHz to the amateur 12 m band.
 The crystal oscillator of the original is replaced by a Si5351 clock module under a Raspberry Pi Pico, so the first tube works as a tuned amplifier and the other two as a push-pull power amplifier.
 
+Sputnik-1, the first artificial satellite, was launched by the Soviet Union on 4 October 1957.
+Its only payload was a pair of one-watt beacon transmitters on 20.005 and 40.002 MHz, frequencies chosen so that radio amateurs and anyone with a shortwave receiver could hear it pass overhead.
+The transmitters keyed each other alternately to produce the famous "beep-beep", and the length of the pulses carried crude telemetry on the temperature and pressure inside the sphere.
+They ran from silver-zinc batteries for three weeks before falling silent, and the satellite burned up on re-entry on 4 January 1958.
+Each transmitter used three 2P19B rod pentodes, the same subminiature tubes this board is built around.
+
+![Original Sputnik-1 transmitter schematic](sputnik.jpg)
+
 ![Top side of the board](docs/board-top.png)
 
 Nothing has been built or measured.
@@ -27,7 +35,8 @@ Treat every component value as a calculated starting point, especially the coils
 | `sputnik-12m.kicad_pcb` | Routed board |
 | `docs/schematic.pdf` | Schematic exported for reading without KiCad |
 | `docs/board-top.png` | Render of the top side |
-| `sputnik.gif` | The published Russian schematic the design follows |
+| `sputnik.jpg` | The published Russian schematic the design follows |
+| `sputnik.gif` | The same drawing rotated a quarter turn |
 | `formers/coil_former.scad` | OpenSCAD source for the printed coil formers |
 | `formers/L4_former.stl`, `L6_former.stl` | Printable formers for the two tank coils, with preview images |
 | `sym-lib-table`, `fp-lib-table` | Point at the shared `sputnik` symbol and footprint libraries |
@@ -35,7 +44,7 @@ Treat every component value as a calculated starting point, especially the coils
 
 ## Circuit
 
-Reference designators follow `sputnik.gif`.
+Reference designators follow the original schematic (`sputnik.jpg`).
 Parts added for this version are A1, D1, J2–J4, L7, R6 and C25–C27.
 
 **Clock and control.**
