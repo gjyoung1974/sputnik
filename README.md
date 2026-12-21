@@ -10,10 +10,11 @@ They ran from silver-zinc batteries for three weeks before falling silent, and t
 Each transmitter used three 2P19B rod pentodes, the same subminiature tubes this board is built around.
 
 ![Original Sputnik-1 transmitter schematic](sputnik.jpg)
+Original 1950's schematic
 
 ![Top side of the board](docs/board-top.png)
+PCB render of this project
 
-![Bottom side of the board](docs/board-bottom.png)
 
 ## Board DRC validation
 
