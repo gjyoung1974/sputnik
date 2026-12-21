@@ -13,11 +13,15 @@ Each transmitter used three 2P19B rod pentodes, the same subminiature tubes this
 
 ![Top side of the board](docs/board-top.png)
 
+![Bottom side of the board](docs/board-bottom.png)
+
 ## Board DRC validation
+
+| Check | Result |
 |---|---|
 | Schematic ERC | 0 errors, 0 warnings |
-| Board DRC | 0 unconnected pads, 1 warning: footprint A1 differs from the library copy (local override) |
-| Board | 216 × 142 mm, two layers, through-hole, fully routed |
+| Board DRC | 0 errors, 0 unconnected pads, 0 schematic parity issues, 138 silkscreen warnings (see [Board style](#board-style)) |
+| Board | 216 × 146 mm, two layers, through-hole, fully routed, no copper pours |
 | Pico firmware | Not in this repository |
 | Low-pass filter | Not on the board; needed before going on the air |
 
@@ -29,7 +33,8 @@ Each transmitter used three 2P19B rod pentodes, the same subminiature tubes this
 | `sputnik-12m.kicad_sch` | Schematic, one A3 sheet, with build notes on the sheet |
 | `sputnik-12m.kicad_pcb` | Routed board |
 | `docs/schematic.pdf` | Schematic exported for reading without KiCad |
-| `docs/board-top.png` | Render of the top side |
+| `docs/board-top.png`, `docs/board-bottom.png` | Renders of both sides |
+| `tools/retro_fit.py`, `tools/retro_tracks.py` | Round the track corners and widen the tracks after routing |
 | `sputnik.jpg` | The published Russian schematic the design follows |
 | `sputnik.gif` | The same drawing rotated a quarter turn |
 | `formers/coil_former.scad` | OpenSCAD source for the printed coil formers |
@@ -103,7 +108,9 @@ Si5351 breakouts differ in pin order, so check the module against J3 before plug
 
 ### Grounds
 
-GND is the chassis, RF and logic ground, and both copper layers are poured with it.
+GND is the chassis, RF and logic ground.
+It is a 3 mm bus that runs round the edge of the board on the bottom side, with tracks from it to each ground point; there are no copper pours.
+The PA bypass capacitors C13–C17 sit directly over the bus, and the PA tank ground (C18, C19, C20 rotor, L6 link, BNC shell) reaches it through a 2.4 mm track from C19.
 COM is a separate rail, joined to GND on this board only through capacitors.
 The companion power supply ties GND to the −7V5 rail, which puts COM at +7.5 V above chassis.
 
@@ -141,8 +148,38 @@ The companion power supply ties GND to the −7V5 rail, which puts COM at +7.5 V
 Capacitors on the +130 V and +90 V rails need a voltage rating to match.
 The schematic does not specify ratings.
 
+### Tube leads
+
 The tube symbol's pin numbers are functional (1 F1, 2 G1, 3 G2, 4 G3, 5 A, 6 F2) and are not the lead order of the tube.
-Check the 2P19B data sheet before soldering the leads.
+The footprint follows the data sheet: five leads leave the base, and the anode is the lead on top of the envelope.
+
+| Base lead | Electrode | Silkscreen |
+|---|---|---|
+| 1 | Filament | F |
+| 2 | G3 | G3 |
+| 3, 5 | Not used, or cut off at the factory | no pad |
+| 4 | G1 | G1 |
+| 6 | G2 | G2 |
+| 7 | Filament | F |
+| Top of envelope | Anode | A |
+
+The base pads are in lead order, with the lead number printed between each pad and the envelope.
+The anode pad is on the tube axis, 4 mm past the tip.
+The data sheet guarantees only 20 mm of anode lead, so each tank sits at its tube's tip: L4 below VL1, and C20 and L6 above VL2 and VL3.
+
+## Board style
+
+The copper is drawn to look like a hand-taped board of the early 1960s.
+
+- No ground plane: an edge ground bus with large-radius corners, and tracks to it.
+- The board corners are rounded to a 21.3 mm radius, concentric with the bus, and the four M3 mounting holes sit inside the bus corners, 12 mm in from each edge.
+- Round pads of 2.5–2.8 mm on everything except the Pico and the two pin headers, which keep their library pads because of the 2.54 mm pitch.
+- Tracks of 1.2–2.8 mm with every corner rounded. The I2C, clock, 3.3 V and VSYS tracks near the Pico and the antenna track where it leaves the BNC stay at 0.8–1.0 mm.
+- The title is СПУТНИК-1 in osifont italic, an ISO 3098 drafting face that matches the GOST lettering on the original drawing.
+
+The enlarged pads touch the silkscreen outlines of their footprints, which gives the 138 `silk_over_copper` warnings; the board house clips silkscreen off the pads.
+Because every enlarged footprint differs from its library copy, the project sets the `lib_footprint_mismatch` check to ignore.
+The font is not embedded in the board file: KiCad needs `osifont` installed (Debian package `fonts-osifont`) to show the title as intended.
 
 ## Coils
 
@@ -204,9 +241,11 @@ kicad-cli sch erc sputnik-12m.kicad_sch
 kicad-cli pcb drc sputnik-12m.kicad_pcb
 kicad-cli sch export pdf -o docs/schematic.pdf sputnik-12m.kicad_sch
 kicad-cli pcb render --side top --width 1600 --height 1100 -o docs/board-top.png sputnik-12m.kicad_pcb
+kicad-cli pcb render --side bottom --width 1600 --height 1100 -o docs/board-bottom.png sputnik-12m.kicad_pcb
 ```
 
 The schematic and board were generated by scripts in the parent project's `tools/` directory, with this variant's values defined in `tools/variants.py`.
+The board style (pad sizes, ground bus, router track classes) is set in the parent's `tools/retro_board.py`; after routing, `tools/retro_fit.py` in this folder rounds the corners and widens each track as far as the 0.6 mm clearance rule allows.
 Regenerating from those scripts overwrites edits made in the KiCad GUI.
 
 ## Related projects
@@ -217,5 +256,5 @@ These live alongside this folder in the parent Sputnik project.
 
 
 - **Power supply (`psu/`):** makes +130 V, +90 V, +10 V, the filament rail and +5 V from 12–14 V DC, and includes the keyed +90 V stage this board lacks. Its J2 mates with J1 here pin for pin, its J3 takes the key signal from J4, and its J4 supplies J2.
-- **6 m variant (`ham-6m/`):** the same copper with values for 50.070 MHz.
+- **6 m variant (`ham-6m/`):** the same circuit with values for 50.070 MHz. Its board is a copy of this one, made by `tools/make_variant_pcb.py 6m`, and still has the earlier poured layout until that is run again.
 - **Original (`sputnik.kicad_pro`):** the crystal-controlled circuit as drawn.
