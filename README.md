@@ -1,12 +1,12 @@
 # Sputnik-1 beacon transmitter, 12 m band (24.906 MHz)
 
-A KiCad 9 project for a three-tube transmitter modelled on the Sputnik-1 beacon, moved from the original 20.005 MHz to the amateur 12 m band.
+A KiCad 9 project for a three-tube transmitter modeled on the Sputnik-1 beacon, moved from the original 20.005 MHz to the amateur 12 m band.
 The crystal oscillator of the original is replaced by a Si5351 clock module under a Raspberry Pi Pico, so the first tube works as a tuned amplifier and the other two as a push-pull power amplifier.
 
-Sputnik-1, the first artificial satellite, was launched by the Soviet Union on 4 October 1957.
+Sputnik-1, the first artificial satellite, was launched by the Soviet Union on October 4, 1957.
 Its only payload was a pair of one-watt beacon transmitters on 20.005 and 40.002 MHz, frequencies chosen so that radio amateurs and anyone with a shortwave receiver could hear it pass overhead.
 The transmitters keyed each other alternately to produce the famous "beep-beep", and the length of the pulses carried crude telemetry on the temperature and pressure inside the sphere.
-They ran from silver-zinc batteries for three weeks before falling silent, and the satellite burned up on re-entry on 4 January 1958.
+They ran from silver-zinc batteries for three weeks before falling silent, and the satellite burned up on re-entry on January 4, 1958.
 Each transmitter used three 2P19B rod pentodes, the same subminiature tubes this board is built around.
 
 ![Original Sputnik-1 transmitter schematic](sputnik.jpg)
@@ -59,9 +59,9 @@ The anode works into tank coil L4 (1.02 µH), tuned by C7 and trimmer C9, with a
 C9 covers roughly 22.9–26.4 MHz.
 
 **Power amplifier, VL2 and VL3.**
-Two grid taps on L4, two turns either side of the centre tap, drive the push-pull pair through C11 and C12.
+Two grid taps on L4, two turns either side of the center tap, drive the push-pull pair through C11 and C12.
 The anodes work into tank coil L6 (1.32 µH), tuned by C18, C19 and the butterfly capacitor C20, with about 31 pF in total across the coil.
-A two-turn link over the centre of L6 feeds the BNC socket XW1.
+A two-turn link over the center of L6 feeds the BNC socket XW1.
 
 **Keying.**
 The KEY terminal supplies the screen grids of VL2 and VL3, so switching +90 V onto it keys the amplifier.
@@ -94,14 +94,14 @@ The resistance of L1 and L2 sets the filament voltage, and R4 and R5 shunt the V
 | 6 | +90V | Driver screen grid |
 | 7 | +130V | Anode supply for all three tubes, through chokes L3 and L5 |
 
-Voltages are labelled relative to COM.
+Voltages are labeled relative to COM.
 
 | Connector | Pins |
 |---|---|
 | J2, 5 V in (2-way screw terminal) | 1 GND, 2 +5 V |
 | J3, Si5351 module (1×7 socket) | 1 CLK0, 2 CLK1, 3 CLK2, 4 SCL, 5 SDA, 6 GND, 7 VIN |
 | J4, key output (1×2 header) | 1 GP15, 2 GND |
-| XW1, antenna (BNC) | Centre to the L6 link, shell to GND |
+| XW1, antenna (BNC) | Center to the L6 link, shell to GND |
 
 CLK1 and CLK2 are not connected.
 Si5351 breakouts differ in pin order, so check the module against J3 before plugging it in.
@@ -109,7 +109,7 @@ Si5351 breakouts differ in pin order, so check the module against J3 before plug
 ### Grounds
 
 GND is the chassis, RF and logic ground.
-It is a 3 mm bus that runs round the edge of the board on the bottom side, with tracks from it to each ground point; there are no copper pours.
+It is a 3 mm bus that runs around the edge of the board on the bottom side, with tracks from it to each ground point; there are no copper pours.
 The PA bypass capacitors C13–C17 sit directly over the bus, and the PA tank ground (C18, C19, C20 rotor, L6 link, BNC shell) reaches it through a 2.4 mm track from C19.
 COM is a separate rail, joined to GND on this board only through capacitors.
 The companion power supply ties GND to the −7V5 rail, which puts COM at +7.5 V above chassis.
@@ -188,19 +188,19 @@ The values come from Wheeler's formula, so expect to trim the turn spacing with 
 
 | Coil | Turns | Winding length | Pitch | Pins |
 |---|---|---|---|---|
-| L4 | 10 | 18 mm | 1.8 mm | Ends 1 and 5, centre tap 3, grid taps 2 and 4 |
-| L6 | 12 | 20 mm | 1.67 mm | Ends 1 and 5, centre tap 3, link on 2 (BNC) and 4 (GND) |
+| L4 | 10 | 18 mm | 1.8 mm | Ends 1 and 5, center tap 3, grid taps 2 and 4 |
+| L6 | 12 | 20 mm | 1.67 mm | Ends 1 and 5, center tap 3, link on 2 (BNC) and 4 (GND) |
 
-The grid taps on L4 sit two turns either side of the centre tap; move them to adjust drive.
-The link on L6 is two turns of insulated wire over the centre of the coil; adjust its turns and position for loading into 50 Ω.
+The grid taps on L4 sit two turns either side of the center tap; move them to adjust drive.
+The link on L6 is two turns of insulated wire over the center of the coil; adjust its turns and position for loading into 50 Ω.
 
 ### Printed formers
 
 `formers/` holds a grooved former for each coil.
-The groove sets the pitch and puts the wire centre at 16 mm diameter.
+The groove sets the pitch and puts the wire center at 16 mm diameter.
 One side of the former is flat and faces the board.
 The wire crosses the flat in free air, so the ends and taps can be soldered there without touching the plastic.
-A small notch on the flat marks the centre-tap turn, and a 1.4 mm hole at each end of the winding anchors the wire.
+A small notch on the flat marks the center-tap turn, and a 1.4 mm hole at each end of the winding anchors the wire.
 
 `coil_former.scad` defaults to L4.
 To regenerate the files:
@@ -252,9 +252,8 @@ Regenerating from those scripts overwrites edits made in the KiCad GUI.
 
 These live alongside this folder in the parent Sputnik project.
 
----
-
-
 - **Power supply (`psu/`):** makes +130 V, +90 V, +10 V, the filament rail and +5 V from 12–14 V DC, and includes the keyed +90 V stage this board lacks. Its J2 mates with J1 here pin for pin, its J3 takes the key signal from J4, and its J4 supplies J2.
 - **6 m variant (`ham-6m/`):** the same circuit with values for 50.070 MHz. Its board is a copy of this one, made by `tools/make_variant_pcb.py 6m`, and still has the earlier poured layout until that is run again.
 - **Original (`sputnik.kicad_pro`):** the crystal-controlled circuit as drawn.
+
+---
